@@ -19,7 +19,6 @@ export type PhotoFraming = {
   scale?: number;
   objectPosition?: string;
   origin?: string;
-  "Елена Рожкова": { scale: 1, objectPosition: "50% 15%" },
 };
 
 // Индивидуальная подгонка кадрирования по конкретным фото инструкторов,
