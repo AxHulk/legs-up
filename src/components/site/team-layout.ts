@@ -19,6 +19,7 @@ export type PhotoFraming = {
   scale?: number;
   objectPosition?: string;
   origin?: string;
+  "Елена Рожкова": { scale: 1, objectPosition: "50% 15%" },
 };
 
 // Индивидуальная подгонка кадрирования по конкретным фото инструкторов,
@@ -35,4 +36,5 @@ export const PHOTO_FRAMING: Record<string, PhotoFraming> = {
   // приближаем кадр снизу, чтобы лицо встало в верхней трети.
   "Елена Федотова": { scale: 1.44, objectPosition: "50% 100%", origin: "center bottom" },
   "Наталья Звягинцева": { scale: 1.5, objectPosition: "50% 100%", origin: "center bottom" },
+  "Елена Рожкова": { scale: 1, objectPosition: "50% 15%" },
 };
