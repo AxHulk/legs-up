@@ -66,13 +66,14 @@ Deno.serve(async (req) => {
       if (error) throw new Error(error.message);
       if (data.users.length > 0) return json({ created: false });
       const generatedPassword = generateStrongPassword(24);
-      const { error: createErr } = await admin.auth.admin.createUser({
+      const { data: created, error: createErr } = await admin.auth.admin.createUser({
         email: usernameToEmail("Admin"),
         password: generatedPassword,
         email_confirm: true,
         user_metadata: { username: "Admin" },
       });
       if (createErr) throw new Error(createErr.message);
+      await admin.from("user_roles").insert({ user_id: created.user!.id, role: "admin" });
       // Print only to server logs — the only place an operator with log access
       // can retrieve the one-time bootstrap password. Never returned in the response.
       console.log(
@@ -118,13 +119,15 @@ Deno.serve(async (req) => {
       const { username, password } = body as { username: unknown; password: unknown };
       if (!isValidUsername(username)) return json({ error: "Bad username" }, 400);
       if (!isValidPassword(password)) return json({ error: "Bad password" }, 400);
-      const { error } = await admin.auth.admin.createUser({
+      const { data: created, error } = await admin.auth.admin.createUser({
         email: usernameToEmail(username),
         password,
         email_confirm: true,
         user_metadata: { username },
       });
       if (error) throw new Error(error.message);
+      const { error: roleErr } = await admin.from("user_roles").insert({ user_id: created.user!.id, role: "admin" });
+      if (roleErr) throw new Error(roleErr.message);
       return json({ ok: true });
     }
 
