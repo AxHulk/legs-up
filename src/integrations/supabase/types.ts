@@ -23,6 +23,7 @@ export type Database = {
           updated_at: string
           yclients_url: string
         }
+        ComputedFields: never
         Insert: {
           id?: boolean
           schedule_sync_days?: number
@@ -53,6 +54,7 @@ export type Database = {
           status: Database["public"]["Enums"]["booking_status"]
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           class_id?: string | null
           created_at?: string
@@ -99,6 +101,7 @@ export type Database = {
           updated_at: string
           yclients_url: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string
@@ -138,6 +141,7 @@ export type Database = {
           status: string
           template_name: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           error_message?: string | null
@@ -170,6 +174,7 @@ export type Database = {
           transactional_email_ttl_minutes: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           auth_email_ttl_minutes?: number
           batch_size?: number
@@ -198,6 +203,7 @@ export type Database = {
           token: string
           used_at: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -229,6 +235,7 @@ export type Database = {
           yclients_url: string
           years: string
         }
+        ComputedFields: never
         Insert: {
           bio?: string
           created_at?: string
@@ -279,6 +286,7 @@ export type Database = {
           yclients_service_id: number | null
           yclients_staff_id: number | null
         }
+        ComputedFields: never
         Insert: {
           booking_url?: string
           class_type?: string
@@ -335,6 +343,7 @@ export type Database = {
           metadata: Json | null
           reason: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -357,6 +366,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
@@ -378,12 +388,18 @@ export type Database = {
         Args: { message_id: number; queue_name: string }
         Returns: boolean
       }
-      email_queue_dispatch: { Args: never; Returns: undefined }
+      email_queue_dispatch: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
       enqueue_email: {
         Args: { payload: Json; queue_name: string }
         Returns: number
       }
-      get_public_yclients_url: { Args: never; Returns: string }
+      get_public_yclients_url: {
+        Args: Record<PropertyKey, never>
+        Returns: string
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
