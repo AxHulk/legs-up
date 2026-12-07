@@ -30,12 +30,12 @@ export function Header() {
         scrolled ? "bg-sand/92 backdrop-blur-md border-b border-border/60 py-3" : "py-6"
       }`}
     >
-      <div className="mx-auto max-w-[1440px] px-6 lg:px-12 flex items-center justify-between gap-6">
+      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-12 flex items-center justify-between gap-3 sm:gap-6">
         <a href={logoHref} className="flex items-center gap-3 shrink-0">
           <img
             src={logo}
             alt="НОГИ ВВЕРХ"
-            className={`h-10 lg:h-12 w-auto transition-all ${
+            className={`h-8 sm:h-10 lg:h-12 w-auto transition-all ${
               scrolled ? "[filter:brightness(0)_saturate(100%)_invert(28%)_sepia(18%)_saturate(900%)_hue-rotate(45deg)]" : "[filter:brightness(0)_invert(1)]"
             }`}
           />
@@ -56,7 +56,7 @@ export function Header() {
         </nav>
 
 
-        <BookingButton className="btn-primary !py-2.5 !px-5 text-[13px]">
+        <BookingButton className="btn-primary !py-2.5 !px-4 sm:!px-5 text-[12px] sm:text-[13px] whitespace-nowrap">
           Расписание и запись
         </BookingButton>
       </div>

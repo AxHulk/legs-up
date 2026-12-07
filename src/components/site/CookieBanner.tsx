@@ -28,16 +28,16 @@ export function CookieBanner() {
 
   return createPortal(
     <div className="fixed inset-x-0 bottom-0 z-[100] px-4 pb-4 sm:px-6 sm:pb-6">
-      <div className="mx-auto max-w-[1100px] rounded-2xl border border-border/60 bg-card/95 backdrop-blur p-5 sm:p-6 shadow-[0_20px_60px_-20px_rgba(0,0,0,0.35)]">
+      <div className="mx-auto max-w-[1100px] rounded-2xl border border-border/60 bg-card/95 backdrop-blur p-4 sm:p-6 shadow-[0_20px_60px_-20px_rgba(0,0,0,0.35)]">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-          <p className="text-sm leading-relaxed text-foreground/80">
+          <p className="text-xs sm:text-sm leading-relaxed text-foreground/80">
             Мы используем файлы cookies для корректной работы сайта и улучшения его
             качества. Продолжая использовать сайт, вы соглашаетесь с{" "}
             <a
               href={LEGAL_DOCS.cookiesConsent}
               target="_blank"
               rel="noopener noreferrer"
-              className="ghost-link"
+              className="underline underline-offset-2 text-walnut font-medium"
             >
               Согласием на использование файлов cookies
             </a>{" "}
@@ -46,7 +46,7 @@ export function CookieBanner() {
               href={LEGAL_DOCS.privacyPolicy}
               target="_blank"
               rel="noopener noreferrer"
-              className="ghost-link"
+              className="underline underline-offset-2 text-walnut font-medium"
             >
               Политикой обработки персональных данных
             </a>

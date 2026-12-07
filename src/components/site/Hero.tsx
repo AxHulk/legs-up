@@ -8,7 +8,7 @@ const HERO_HEADLINE_TOP = "36vh";
 
 export function Hero() {
   return (
-    <section id="top" className="relative min-h-screen flex flex-col overflow-hidden bg-walnut">
+    <section id="top" className="relative min-h-screen min-h-[100svh] flex flex-col overflow-hidden bg-walnut">
       {/* Body photo — warm, alive, the real subject */}
       <img
         src={heroBodyMobile}

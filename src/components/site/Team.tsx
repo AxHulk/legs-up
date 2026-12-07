@@ -150,7 +150,7 @@ function InstructorCard({ m, onOpen }: { m: Instructor; onOpen: () => void }) {
         objectPosition="50% 50%"
       />
       <div className="mt-6 text-center px-2 flex flex-col items-center w-full">
-        <h3 className="font-serif text-[22px] leading-tight whitespace-nowrap flex items-start justify-center">
+        <h3 className="font-serif text-[19px] sm:text-[22px] leading-tight sm:whitespace-nowrap flex items-start justify-center">
           {m.name}
         </h3>
         <span className="mt-2 block size-1 rounded-full bg-olive/50" />
